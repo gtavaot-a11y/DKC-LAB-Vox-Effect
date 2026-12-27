@@ -34,6 +34,8 @@ jobs:
           path: DKC-LAB-Vox-Effect-Setup.exe
   macos:
     runs-on: macos-latest
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "10.15"   # JUCE 7's build helper uses a call that Apple removed for macOS 15 targets
     steps:
       - uses: actions/checkout@v4
       - name: Build
